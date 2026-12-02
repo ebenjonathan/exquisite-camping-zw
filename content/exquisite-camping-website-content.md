@@ -43,14 +43,13 @@ Enjoy the outdoors without having to organise the setup yourself. Choose your ex
 |---|---|
 | Business name | Exquisite Camping ZW |
 | WhatsApp / Phone | +263 77 962 9600 |
-| Email supplied in public business information | exquisitecampingzw@gmail.com |
-| Email listed in project proposal | info@exquisitecamping.co.zw |
-| Physical address listed in project proposal | 1313 Harare Drive, Parktown, Waterfalls, Harare |
+| Email | Not published yet: two different addresses were supplied and the monitored one needs confirming |
+| Physical address | Not published: not confirmed as customer-facing |
 | Instagram | https://www.instagram.com/exquisite_camping/ |
 | Facebook | https://www.facebook.com/p/Exquisite-Camping-ZW-61579000323473/ |
 | Website | http://www.exquisitecamping.co.zw/ |
 
-**Implementation note:** Confirm which email address is actively monitored before publishing it as the primary contact. The proposal lists the domain email, while the supplied public information lists the Gmail address. Do not silently assume both are active.
+**Implementation note:** Email addresses and the street address are kept out of this public repository. Add the confirmed email to `BUSINESS.email` in `constants/index.ts` when the business confirms it.
 
 ---
 

@@ -17,7 +17,7 @@ export const BUSINESS = {
   instagram: 'https://www.instagram.com/exquisite_camping/',
   facebook: 'https://www.facebook.com/p/Exquisite-Camping-ZW-61579000323473/',
   // CONFIRM: two different email addresses have been supplied
-  // (exquisitecampingzw@gmail.com and info@exquisitecamping.co.zw).
+  // (kept out of the public repo until the business confirms which one to publish).
   // Set this to the monitored address once confirmed and it will appear in the footer.
   email: '',
 };

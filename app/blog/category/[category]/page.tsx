@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import BlogListing from '@/components/blog/BlogListing'
 import { BLOG_CATEGORIES, BLOG_TITLE, getCategory, getPostsByCategory } from '@/lib/blog'
+import { absoluteUrl } from '@/lib/site'
 
 type Props = { params: { category: string } }
 
@@ -18,8 +19,8 @@ export function generateMetadata({ params }: Props): Metadata {
   return {
     title: `${category.name} | Exquisite Camping ZW Blog`,
     description: category.description,
-    alternates: { canonical: `/blog/category/${category.key}` },
-    openGraph: { title, description: category.description, url: `/blog/category/${category.key}`, type: 'website' },
+    alternates: { canonical: absoluteUrl(`/blog/category/${category.key}`) },
+    openGraph: { title, description: category.description, url: absoluteUrl(`/blog/category/${category.key}`), type: 'website' },
   }
 }
 

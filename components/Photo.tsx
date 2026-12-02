@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { PHOTOS, PhotoKey, photoSrc, photoSrcSet } from '@/lib/photos'
+import { asset } from '@/lib/site'
 
 // Responsive business photo. The site is a static export with image optimisation
 // disabled, so this serves pre-sized copies via srcSet/sizes instead of next/image.
@@ -16,8 +17,11 @@ const Photo = ({ photo, sizes, className = '', alt, priority = false, decorative
   const p = PHOTOS[photo]
   return (
     <img
-      src={photoSrc(photo)}
-      srcSet={photoSrcSet(photo)}
+      src={asset(photoSrc(photo))}
+      srcSet={photoSrcSet(photo)
+        .split(', ')
+        .map((entry) => asset(entry))
+        .join(', ')}
       sizes={sizes}
       width={p.width}
       height={p.height}

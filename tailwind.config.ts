@@ -30,9 +30,10 @@ module.exports = {
         },
       },
       backgroundImage: {
-        'feature-bg': "url('/feature-bg.png')",
-        pattern: "url('/pattern.png')",
-        'pattern-2': "url('/pattern-bg.png')",
+        // Set as CSS variables in app/layout.tsx so they include the base path.
+        'feature-bg': 'var(--bg-feature)',
+        pattern: 'var(--bg-pattern)',
+        'pattern-2': 'var(--bg-pattern-2)',
       },
       screens: {
         xs: '400px',

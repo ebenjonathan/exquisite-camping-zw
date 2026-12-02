@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/site";
 
 type ButtonProps = {
   type?: 'button' | 'submit';
@@ -23,7 +24,7 @@ const Button = ({ type = 'button', title, icon, variant, full, href, external, o
   if (href) {
     return (
       <a
-        href={href}
+        href={asset(href)}
         className={className}
         onClick={onClick}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}

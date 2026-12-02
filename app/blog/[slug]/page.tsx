@@ -8,10 +8,10 @@ import { PostCard, PostMeta } from '@/components/blog/PostCard'
 import { BLOG_TITLE, getAllPosts, getCategory, getPost, getRelatedPosts } from '@/lib/blog'
 import { BUSINESS } from '@/constants'
 import { PHOTOS, photoSrc } from '@/lib/photos'
+import { SITE_URL, absoluteUrl } from '@/lib/site'
 
 type Props = { params: { slug: string } }
 
-const SITE_URL = 'https://www.exquisitecamping.co.zw'
 
 export const dynamicParams = false
 
@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const post = getPost(params.slug)
   if (!post) return {}
-  const url = `/blog/${post.slug}`
+  const url = absoluteUrl(`/blog/${post.slug}`)
   return {
     title: `${post.seoTitle ?? post.title} | Exquisite Camping ZW`,
     description: post.excerpt,
@@ -40,7 +40,7 @@ export function generateMetadata({ params }: Props): Metadata {
         ? {
             images: [
               {
-                url: photoSrc(post.image),
+                url: absoluteUrl(photoSrc(post.image)),
                 width: PHOTOS[post.image].width,
                 height: PHOTOS[post.image].height,
                 alt: post.imageAlt ?? PHOTOS[post.image].alt,

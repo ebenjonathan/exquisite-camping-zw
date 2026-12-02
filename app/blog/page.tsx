@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import BlogListing from '@/components/blog/BlogListing'
 import { BLOG_DESCRIPTION, BLOG_TITLE, getAllPosts } from '@/lib/blog'
+import { absoluteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: `${BLOG_TITLE} | Exquisite Camping ZW`,
   description: BLOG_DESCRIPTION,
-  alternates: { canonical: '/blog' },
+  alternates: { canonical: absoluteUrl('/blog') },
   openGraph: {
     title: BLOG_TITLE,
     description: BLOG_DESCRIPTION,
-    url: '/blog',
+    url: absoluteUrl('/blog'),
     type: 'website',
     siteName: 'Exquisite Camping ZW',
   },

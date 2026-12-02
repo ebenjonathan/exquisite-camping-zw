@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { BLOG_CATEGORIES, getAllPosts } from '@/lib/blog'
-
-const SITE_URL = 'https://www.exquisitecamping.co.zw'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts()
