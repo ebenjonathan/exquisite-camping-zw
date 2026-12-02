@@ -1,0 +1,28 @@
+import type { Metadata } from 'next'
+import BlogListing from '@/components/blog/BlogListing'
+import { BLOG_DESCRIPTION, BLOG_TITLE, getAllPosts } from '@/lib/blog'
+
+export const metadata: Metadata = {
+  title: `${BLOG_TITLE} | Exquisite Camping ZW`,
+  description: BLOG_DESCRIPTION,
+  alternates: { canonical: '/blog' },
+  openGraph: {
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    url: '/blog',
+    type: 'website',
+    siteName: 'Exquisite Camping ZW',
+  },
+}
+
+export default function BlogPage() {
+  return (
+    <BlogListing
+      eyebrow="Blog & guides"
+      title={BLOG_TITLE}
+      intro="Practical guides, venue spotlights and ideas for proposals, dates and celebrations — everything you need to plan a comfortable, memorable outdoor experience in and around Harare."
+      posts={getAllPosts()}
+      featureFirst
+    />
+  )
+}
