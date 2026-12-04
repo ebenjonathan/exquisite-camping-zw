@@ -17,7 +17,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!category) return {}
   const title = `${category.name} | ${BLOG_TITLE}`
   return {
-    title: `${category.name} | Exquisite Camping ZW Blog`,
+    title: { absolute: `${category.name} | Exquisite Camping ZW Journal` },
     description: category.description,
     alternates: { canonical: absoluteUrl(`/blog/category/${category.key}`) },
     openGraph: { title, description: category.description, url: absoluteUrl(`/blog/category/${category.key}`), type: 'website' },
@@ -31,6 +31,7 @@ export default function CategoryPage({ params }: Props) {
   return (
     <BlogListing
       eyebrow={BLOG_TITLE}
+      crumbs={[{ name: 'Journal', href: '/blog' }, { name: category.name, href: `/blog/category/${category.key}` }]}
       title={category.name}
       intro={category.description}
       posts={getPostsByCategory(category.key)}

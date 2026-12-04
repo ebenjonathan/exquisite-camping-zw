@@ -40,16 +40,16 @@ export type BlogPost = {
   cta: BlogCta
 }
 
-// Contextual booking links. Query parameters pre-fill the booking form on the home page.
+// Contextual booking links. Query parameters pre-fill the booking form on /book.
 // `package` is a package id from constants/index.ts; `occasion` must match an OCCASIONS entry.
 export const bookingHref = (opts: { package?: string; occasion?: string } = {}) => {
   const params = new URLSearchParams()
   if (opts.package) params.set('package', opts.package)
   if (opts.occasion) params.set('occasion', opts.occasion)
   const qs = params.toString()
-  return `/${qs ? `?${qs}` : ''}#booking`
+  return `/book${qs ? `?${qs}` : ''}`
 }
 
-export const PACKAGES_HREF = '/#packages'
-export const PRICING_HREF = '/#pricing'
-export const LOCATIONS_HREF = '/#locations'
+export const PACKAGES_HREF = '/packages'
+export const PRICING_HREF = '/packages#pricing'
+export const LOCATIONS_HREF = '/locations'

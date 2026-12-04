@@ -36,7 +36,7 @@ const BlogCover = ({
 
   return (
     <div
-      className={`relative flex flex-col justify-between overflow-hidden bg-green-90 bg-pattern bg-cover bg-center p-6 text-white ${
+      className={`relative flex flex-col justify-between overflow-hidden bg-green-90 p-6 text-white ${
         large ? 'lg:p-12' : ''
       } ${className}`}
       aria-hidden="true"

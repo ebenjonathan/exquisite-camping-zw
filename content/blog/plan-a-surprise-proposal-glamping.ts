@@ -47,7 +47,7 @@ Tell us about any colours, themes or personal touches you would like. If you wan
 
 You can see all the details on our [packages section](${PACKAGES_HREF}). Remember that venue entrance fees are paid separately.
 
-A 50% deposit confirms your booking, with the balance payable on arrival. Proposal bookings have their own terms: the deposit is fully refundable within 48 hours of making the booking, and non-refundable after that, however far away your date is. So settle on your date before those 48 hours are up. See our [booking information](/#policies) for the full terms.
+A 50% deposit confirms your booking, with the balance payable on arrival. Proposal bookings have their own terms: the deposit is fully refundable within 48 hours of making the booking, and non-refundable after that, however far away your date is. So settle on your date before those 48 hours are up. See our [booking information](/policies) for the full terms.
 
 ![Bed decorated with a heart of rose petals, a red throw and heart cushions](ec-valentines-details)
 

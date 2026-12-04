@@ -1,135 +1,93 @@
-import Image from 'next/image'
+import Link from 'next/link'
 import {
-  BOOKING_TIMES,
-  CANCELLATION_POLICY,
-  DEPOSIT_POLICY,
-  GROUND_SUPPORT,
-  SUPPORT_MESSAGE,
-  WEATHER_POLICY,
-  whatsappLink,
+  BOOKING_TIMES, CANCELLATION_POLICY, DEPOSIT_POLICY, GROUND_SUPPORT, SUPPORT_MESSAGE, WEATHER_POLICY, whatsappLink,
 } from '@/constants'
-import Button from './Button'
+import { ButtonLink } from './ui/Button'
+import { IconWhatsApp } from './ui/Icons'
 
-const Card = ({
-  icon,
-  title,
-  children,
-  dark = false,
-  className = '',
-}: {
-  icon: string
-  title: string
-  children: React.ReactNode
-  dark?: boolean
-  className?: string
-}) => (
-  <div
-    className={`flex flex-col gap-6 rounded-3xl border p-8 shadow-md ${
-      dark ? 'border-green-90 bg-green-90 text-white' : 'bg-white'
-    } ${className}`}
-  >
-    <div className="flex items-center gap-4">
-      <div className="rounded-full bg-green-50 p-3">
-        <Image src={icon} alt="" width={22} height={22} />
-      </div>
-      <h3 className="bold-20">{title}</h3>
-    </div>
-    {children}
-  </div>
+// Booking policies, rendered from the single source of truth in constants/index.ts.
+const Block = ({ id, title, children }: { id: string; title: string; children: React.ReactNode }) => (
+  <section id={id} className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-10">
+    <h2 className="t-h3 md:col-span-4">{title}</h2>
+    <div className="flex flex-col gap-4 md:col-span-8">{children}</div>
+  </section>
 )
 
-const Bullets = ({ items, dark = false }: { items: string[]; dark?: boolean }) => (
-  <ul className="flex flex-col gap-3">
-    {items.map((item) => (
-      <li key={item} className={`regular-16 flex items-start gap-3 ${dark ? 'text-gray-10' : 'text-gray-50'}`}>
-        <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-green-50" aria-hidden="true" />
-        {item}
+const List = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-col gap-2.5">
+    {items.map((i) => (
+      <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-ink-700">
+        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember-600" aria-hidden="true" />
+        {i}
       </li>
     ))}
   </ul>
 )
 
-const TimesCard = ({ kind }: { kind: 'day' | 'night' }) => {
-  const t = BOOKING_TIMES[kind]
-  const dark = kind === 'night'
+export default function Policies() {
   return (
-    <Card icon="/calendar.svg" title={t.label} dark={dark}>
-      <p className="bold-32">{t.hours}</p>
-      <Bullets items={[t.ready, t.leave, t.extra]} dark={dark} />
-    </Card>
+    <div>
+      <Block id="times" title="Booking times">
+        <div className="grid gap-6 sm:grid-cols-2">
+          {(['day', 'night'] as const).map((k) => {
+            const t = BOOKING_TIMES[k]
+            return (
+              <div key={k} className={`rounded-md p-6 ${k === 'night' ? 'bg-bush-800 text-canvas-100' : 'bg-canvas-100'}`}>
+                <p className={`t-eyebrow ${k === 'night' ? 'text-canvas-300' : ''}`}>{t.label}</p>
+                <p className={`mt-2 font-display text-3xl ${k === 'night' ? 'text-canvas-50' : 'text-ink-900'}`}>{t.hours}</p>
+                <ul className={`mt-4 flex flex-col gap-1.5 text-[15px] ${k === 'night' ? 'text-canvas-100/85' : 'text-ink-700'}`}>
+                  <li>{t.ready}</li><li>{t.leave}</li><li>{t.extra}</li>
+                </ul>
+              </div>
+            )
+          })}
+        </div>
+      </Block>
+
+      <Block id="deposit" title="Deposit">
+        <List items={DEPOSIT_POLICY.points} />
+      </Block>
+
+      <Block id="cancellations" title="Cancellations">
+        <div>
+          <h3 className="t-h4">{CANCELLATION_POLICY.standard.title}</h3>
+          <table className="mt-3 w-full text-left text-[15px]">
+            <caption className="sr-only">Standard cancellation terms</caption>
+            <tbody>
+              {CANCELLATION_POLICY.standard.tiers.map((t) => (
+                <tr key={t.when} className="border-b border-line">
+                  <th scope="row" className="py-3 pr-4 font-normal text-ink-700">{t.when}</th>
+                  <td className="py-3 text-right font-semibold text-ink-900">{t.outcome}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="rounded-md bg-ember-100/60 p-6">
+          <h3 className="t-h4">{CANCELLATION_POLICY.special.title}</h3>
+          <p className="t-small mb-4 mt-2 text-ink-700">{CANCELLATION_POLICY.special.intro}</p>
+          <List items={CANCELLATION_POLICY.special.points} />
+        </div>
+      </Block>
+
+      <Block id="weather" title="Weather & the rainy season">
+        <p className="t-body text-ink-700">{WEATHER_POLICY.season}</p>
+        <p className="t-body text-ink-900"><strong>Free reschedule:</strong> {WEATHER_POLICY.reschedule.replace(/^If /, 'if ')}</p>
+        <div>
+          <p className="mb-2 font-semibold text-ink-900">{WEATHER_POLICY.definitionIntro}</p>
+          <List items={WEATHER_POLICY.definition} />
+        </div>
+        <p className="t-small text-ink-500">{WEATHER_POLICY.proceed} {WEATHER_POLICY.clarification}</p>
+      </Block>
+
+      <Block id="venue-fees" title="Venue fees and activities">
+        <p className="t-body text-ink-700">Venue entrance fees and venue activities are set and charged by the venue, separately from Exquisite Camping prices, unless a package explicitly says otherwise. They may change. See current indicative fees on our <Link href="/packages#pricing" className="link">pricing page</Link>.</p>
+      </Block>
+
+      <Block id="support" title="Support during your booking">
+        <List items={GROUND_SUPPORT.points} />
+        <div><ButtonLink href={whatsappLink(SUPPORT_MESSAGE)} variant="dark"><IconWhatsApp size={18} /> Contact support on WhatsApp</ButtonLink></div>
+      </Block>
+    </div>
   )
 }
-
-const Policies = () => {
-  return (
-    <section id="policies" className="flexCenter flex-col scroll-mt-10">
-      <div className="padding-container max-container w-full pb-24">
-        <Image src="/camp.svg" alt="" width={50} height={50} />
-        <p className="uppercase regular-18 -mt-1 mb-3 text-green-50">Before you book</p>
-        <div className="flex flex-wrap justify-between gap-5 lg:gap-10">
-          <h2 className="bold-40 lg:bold-64 xl:max-w-[520px]">Booking Information</h2>
-          <p className="regular-16 text-gray-30 xl:max-w-[520px]">
-            Booking times, deposits, cancellations and what happens if the weather turns — everything you need to know before you send your enquiry.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
-          <TimesCard kind="day" />
-          <TimesCard kind="night" />
-
-          <Card icon="/tent.svg" title="Deposit">
-            <Bullets items={DEPOSIT_POLICY.points} />
-          </Card>
-
-          <Card icon="/folded-map.svg" title="Cancellations">
-            <div>
-              <h4 className="bold-16">{CANCELLATION_POLICY.standard.title}</h4>
-              <ul className="mt-2 flex flex-col">
-                {CANCELLATION_POLICY.standard.tiers.map((tier) => (
-                  <li key={tier.when} className="flexBetween gap-4 border-b border-gray-10 py-3 last:border-b-0">
-                    <p className="regular-16 text-gray-50">{tier.when}</p>
-                    <p className="bold-16 text-right">{tier.outcome}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-3 rounded-2xl bg-green-50/10 p-5">
-              <h4 className="bold-16">{CANCELLATION_POLICY.special.title}</h4>
-              <p className="regular-14 text-gray-50">{CANCELLATION_POLICY.special.intro}</p>
-              <Bullets items={CANCELLATION_POLICY.special.points} />
-            </div>
-          </Card>
-
-          <Card icon="/location.svg" title="Weather & the rainy season">
-            <p className="regular-16 text-gray-50">{WEATHER_POLICY.season}</p>
-            <p className="regular-16 text-gray-90">
-              <strong>Free reschedule:</strong> {WEATHER_POLICY.reschedule.replace(/^If /, 'if ')}
-            </p>
-            <div>
-              <p className="bold-16 mb-3">{WEATHER_POLICY.definitionIntro}</p>
-              <Bullets items={WEATHER_POLICY.definition} />
-            </div>
-            <p className="regular-14 italic text-gray-30">
-              {WEATHER_POLICY.proceed} {WEATHER_POLICY.clarification}
-            </p>
-          </Card>
-
-          <Card icon="/whatsapp.svg" title="Support during your booking" dark>
-            <Bullets items={GROUND_SUPPORT.points} dark />
-            <div className="mt-auto">
-              <Button
-                title="Contact Support on WhatsApp"
-                icon="/whatsapp-green.svg"
-                variant="btn_white"
-                href={whatsappLink(SUPPORT_MESSAGE)}
-                external
-              />
-            </div>
-          </Card>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export default Policies

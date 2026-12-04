@@ -12,7 +12,7 @@ const CategoryNav = ({ active }: { active?: CategoryKey }) => {
     }`
 
   return (
-    <nav aria-label="Blog categories" className="hide-scrollbar -mx-6 overflow-x-auto px-6 lg:mx-0 lg:px-0">
+    <nav aria-label="Blog categories" className="hide-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8 lg:mx-0 lg:px-0">
       <ul className="flex gap-3 py-1">
         <li>
           <Link href="/blog" className={pill(!active)} aria-current={!active ? 'page' : undefined}>

@@ -1,7 +1,7 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
-import Image from 'next/image'
+import Link from 'next/link'
 import {
   BOOKING_LOCATIONS,
   BOOKING_TIMES,
@@ -14,8 +14,8 @@ import {
   SPECIAL_TERMS_PACKAGE_IDS,
   whatsappLink,
 } from '@/constants'
-import { SELECT_PACKAGE_EVENT } from './Packages'
-import Button from './Button'
+import { Button } from './ui/Button'
+import { IconWhatsApp } from './ui/Icons'
 
 type FormState = {
   name: string
@@ -74,9 +74,8 @@ export const buildBookingMessage = (f: FormState) =>
     'Please confirm availability and the next steps. Thank you.',
   ].join('\n')
 
-const fieldClass =
-  'regular-16 w-full rounded-2xl border border-gray-10 bg-white px-5 py-4 text-gray-90 outline-none transition-all focus:border-green-50 focus:ring-2 focus:ring-green-50/20'
-const labelClass = 'bold-16 mb-2 block text-gray-90'
+const fieldClass = 'field'
+const labelClass = 'field-label'
 
 const Booking = () => {
   const [form, setForm] = useState<FormState>(INITIAL)
@@ -88,7 +87,7 @@ const Booking = () => {
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
     setToday(local.toISOString().slice(0, 10))
 
-    // Pre-fill from links such as /?package=proposal-setup&occasion=Marriage%20proposal#booking
+    // Pre-fill from links such as /book?package=proposal-setup&occasion=Marriage%20proposal
     // (used by blog article CTAs). Unknown values are ignored.
     const params = new URLSearchParams(window.location.search)
     const pkg = PACKAGES.find((p) => p.id === params.get('package'))
@@ -100,14 +99,6 @@ const Booking = () => {
         ...(occasion ? { occasion } : {}),
       }))
     }
-
-    const onSelect = (e: Event) => {
-      const name = (e as CustomEvent<string>).detail
-      setForm((prev) => ({ ...prev, packageName: name }))
-      setSentUrl(null)
-    }
-    window.addEventListener(SELECT_PACKAGE_EVENT, onSelect)
-    return () => window.removeEventListener(SELECT_PACKAGE_EVENT, onSelect)
   }, [])
 
   const update = (key: keyof FormState) => (
@@ -136,22 +127,11 @@ const Booking = () => {
   }
 
   return (
-    <section id="booking" className="flexCenter flex-col scroll-mt-10">
-      <div className="padding-container max-container w-full pb-24">
-        <Image src="/camp.svg" alt="" width={50} height={50} />
-        <p className="uppercase regular-18 -mt-1 mb-3 text-green-50">
-          Booking enquiry
-        </p>
-        <div className="flex flex-wrap justify-between gap-5 lg:gap-10">
-          <h2 className="bold-40 lg:bold-64 xl:max-w-[520px]">Book Your Experience</h2>
-          <p className="regular-16 text-gray-30 xl:max-w-[520px]">
-            Fill in your details and we will open WhatsApp with your enquiry ready to send to {BUSINESS.whatsappDisplay}. Sending an enquiry does not confirm a reservation — we will reply to confirm availability, your final price and the next steps.
-          </p>
-        </div>
-
+    <section id="booking">
+      <div>
         <form
           onSubmit={onSubmit}
-          className="mt-14 grid gap-6 rounded-3xl border bg-white p-6 shadow-md md:grid-cols-2 lg:p-12"
+          className="grid gap-6 md:grid-cols-2"
         >
           <div>
             <label htmlFor="bk-name" className={labelClass}>Your name *</label>
@@ -166,7 +146,7 @@ const Booking = () => {
               required
               autoComplete="tel"
               placeholder="+263 7..."
-              pattern="[0-9+()\-\s]{7,}"
+              pattern="[0-9+\(\)\-\s]{7,}"
               title="Please enter a valid phone number"
               value={form.contact}
               onChange={update('contact')}
@@ -182,10 +162,10 @@ const Booking = () => {
               {['Day', 'Night'].map((type) => (
                 <label
                   key={type}
-                  className={`regular-16 flex cursor-pointer flex-col items-center rounded-2xl border px-3 py-3 text-center transition-all ${
+                  className={`focus-within:ring-2 focus-within:ring-ember-600 flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-md border px-3 py-2 text-center transition-colors ${
                     form.bookingType === type
-                      ? 'border-green-50 bg-green-50 text-white'
-                      : 'border-gray-10 text-gray-90 hover:border-green-50'
+                      ? 'border-ink-900 bg-ink-900 text-canvas-50'
+                      : 'border-line bg-white text-ink-900 hover:border-ink-900/50'
                   }`}
                 >
                   <input
@@ -198,14 +178,14 @@ const Booking = () => {
                     onChange={update('bookingType')}
                   />
                   <span className="font-semibold">{type}</span>
-                  <span className="regular-14 opacity-80">
+                  <span className="text-xs opacity-75">
                     {type === 'Day' ? '12 PM – 8 PM' : '3 PM – 10 AM next day'}
                   </span>
                 </label>
               ))}
             </div>
             {selectedTimes && (
-              <p className="regular-14 mt-3 text-gray-30" aria-live="polite">
+              <p className="t-small mt-3 text-ink-500" aria-live="polite">
                 {selectedTimes.ready}. {selectedTimes.leave}. {selectedTimes.extra}.
               </p>
             )}
@@ -251,8 +231,8 @@ const Booking = () => {
                 return (
                   <label
                     key={extra.name}
-                    className={`regular-14 flex cursor-pointer items-center gap-2 rounded-full border px-5 py-3 transition-all ${
-                      checked ? 'border-green-50 bg-green-50 text-white' : 'border-gray-10 text-gray-90 hover:border-green-50'
+                    className={`focus-within:ring-2 focus-within:ring-ember-600 flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 text-sm transition-colors ${
+                      checked ? 'border-ink-900 bg-ink-900 text-canvas-50' : 'border-line bg-white text-ink-900 hover:border-ink-900/50'
                     }`}
                   >
                     <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggleExtra(extra.name)} />
@@ -274,41 +254,41 @@ const Booking = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl bg-green-50/10 p-5 md:col-span-2">
-            <p className="bold-16 text-gray-90">Before you send</p>
-            <ul className="regular-14 flex flex-col gap-2 text-gray-50">
+          <div className="flex flex-col gap-3 rounded-md bg-canvas-100 p-5 md:col-span-2">
+            <p className="font-semibold text-ink-900">Before you send</p>
+            <ul className="t-small flex flex-col gap-2 text-ink-700">
               <li>
-                <strong className="text-gray-90">Deposit:</strong> {DEPOSIT_POLICY.summary}
+                <strong className="text-ink-900">Deposit:</strong> {DEPOSIT_POLICY.summary}
               </li>
               {isSpecialPackage ? (
                 <li>
-                  <strong className="text-gray-90">{form.packageName} cancellation terms:</strong> {CANCELLATION_POLICY.special.short} These special terms replace the standard cancellation policy.
+                  <strong className="text-ink-900">{form.packageName} cancellation terms:</strong> {CANCELLATION_POLICY.special.short} These special terms replace the standard cancellation policy.
                 </li>
               ) : (
                 <li>
-                  <strong className="text-gray-90">Cancellations:</strong> 100% of the deposit refunded 7 or more days before your booking, 50% at 3 to 6 days, and non-refundable with less than 3 days to go. A no-show means the full booking amount is payable. Proposal and birthday bookings have separate terms.
+                  <strong className="text-ink-900">Cancellations:</strong> 100% of the deposit refunded 7 or more days before your booking, 50% at 3 to 6 days, and non-refundable with less than 3 days to go. A no-show means the full booking amount is payable. Proposal and birthday bookings have separate terms.
                 </li>
               )}
               <li>
-                <strong className="text-gray-90">Weather:</strong> a free reschedule applies if severe weather is forecast within 24 hours of your booking.
+                <strong className="text-ink-900">Weather:</strong> a free reschedule applies if severe weather is forecast within 24 hours of your booking.
               </li>
             </ul>
-            <a href="#policies" className="regular-14 w-fit font-semibold text-green-50 underline underline-offset-4">
+            <Link href="/policies" className="link t-small w-fit">
               Read the full booking information and cancellation terms
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-            <p className="regular-14 text-gray-30 md:max-w-[520px]">
+            <p className="t-small text-ink-500 md:max-w-[520px]">
               Bookings are subject to availability and confirmation by Exquisite Camping. Venue entrance fees and activities are paid separately.
             </p>
-            <Button type="submit" title="Send Enquiry on WhatsApp" icon="/whatsapp.svg" variant="btn_green" />
+            <Button type="submit" size="lg"><IconWhatsApp /> Send enquiry on WhatsApp</Button>
           </div>
 
           {sentUrl && (
-            <div role="status" className="regular-16 rounded-2xl bg-green-50/10 p-5 text-gray-90 md:col-span-2">
+            <div role="status" className="rounded-md bg-bush-100 p-5 text-[15px] text-ink-900 md:col-span-2">
               <strong>Almost there — your enquiry has not been sent yet.</strong> We opened WhatsApp with your message ready; press send in WhatsApp to reach us. Your booking is confirmed only once we reply. WhatsApp didn&apos;t open?{' '}
-              <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-50 underline">
+              <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="link">
                 Open it here
               </a>.
             </div>

@@ -50,7 +50,7 @@ Knowing the booking hours helps you plan your travel and your day:
 - **Day booking: ${BOOKING_TIMES.day.hours}.** ${BOOKING_TIMES.day.ready}, and guests vacate by 8:00 PM. ${BOOKING_TIMES.day.extra}.
 - **Night booking: ${BOOKING_TIMES.night.hours}.** ${BOOKING_TIMES.night.ready}, and check-out is by 10:00 AM. ${BOOKING_TIMES.night.extra}.
 
-A night booking gives you the whole evening, the night and a slow morning — around 19 hours outdoors, compared with 8 hours for a day booking. See our full [booking information](/#policies) for deposit and cancellation terms.
+A night booking gives you the whole evening, the night and a slow morning — around 19 hours outdoors, compared with 8 hours for a day booking. See our full [booking information](/policies) for deposit and cancellation terms.
 
 > Tip: For a night booking, aim to arrive with enough daylight to settle in, unpack and find your way around the site before dark.
 

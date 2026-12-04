@@ -13,7 +13,7 @@ const PostMeta = ({ post, light = false }: { post: BlogPost; light?: boolean }) 
 export const PostCard = ({ post }: { post: BlogPost }) => {
   const category = getCategory(post.category)
   return (
-    <li className="group flex flex-col overflow-hidden rounded-3xl border bg-white shadow-md transition-all hover:-translate-y-1">
+    <li className="group flex flex-col overflow-hidden rounded-md border bg-white transition-all hover:border-ink-900/40">
       <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
         <BlogCover post={post} className="h-[220px]" />
         <div className="flex flex-1 flex-col gap-3 p-6 lg:p-8">
@@ -34,7 +34,7 @@ export const FeaturedPostCard = ({ post }: { post: BlogPost }) => {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group grid overflow-hidden rounded-5xl bg-green-90 text-white shadow-md lg:grid-cols-2"
+      className="group grid overflow-hidden rounded-md bg-green-90 text-white lg:grid-cols-2"
     >
       <BlogCover post={post} large sizes="(min-width: 1024px) 640px, 100vw" className="min-h-[260px] lg:min-h-[420px]" />
       <div className="flex flex-col justify-center gap-5 p-8 lg:p-14">

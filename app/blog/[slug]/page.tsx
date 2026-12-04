@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/components/ui/bits'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -24,7 +25,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!post) return {}
   const url = absoluteUrl(`/blog/${post.slug}`)
   return {
-    title: `${post.seoTitle ?? post.title} | Exquisite Camping ZW`,
+    title: { absolute: `${post.seoTitle ?? post.title} | Exquisite Camping ZW` },
     description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: url },
@@ -78,19 +79,11 @@ export default function ArticlePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="padding-container max-container w-full py-10 lg:py-16">
-        <nav aria-label="Breadcrumb" className="regular-14 text-gray-30">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/" className="hover:text-green-50">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link href="/blog" className="hover:text-green-50">Blog</Link></li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href={`/blog/category/${post.category}`} className="text-green-50 hover:underline">
-                {category?.name}
-              </Link>
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumbs items={[
+          { name: 'Journal', href: '/blog' },
+          ...(category ? [{ name: category.name, href: `/blog/category/${post.category}` }] : []),
+          { name: post.title, href: `/blog/${post.slug}` },
+        ]} />
 
         <header className="mx-auto mt-8 max-w-[860px]">
           <h1 className="bold-40 lg:bold-64">{post.title}</h1>
@@ -105,7 +98,7 @@ export default function ArticlePage({ params }: Props) {
           large
           priority
           sizes="(min-width: 1100px) 1100px, 100vw"
-          className="mx-auto mt-10 h-[260px] max-w-[1100px] rounded-5xl sm:h-[360px] lg:h-[480px]"
+          className="mx-auto mt-10 h-[260px] max-w-[1100px] rounded-md sm:h-[360px] lg:h-[480px]"
         />
 
         <div className="mx-auto mt-6 max-w-[760px] pb-16">
