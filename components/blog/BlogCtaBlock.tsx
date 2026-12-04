@@ -8,7 +8,7 @@ const BlogCtaBlock = ({ cta }: { cta: BlogCta }) => {
   return (
     <section
       aria-label="Book your experience"
-      className="relative flex flex-col gap-8 overflow-hidden rounded-5xl bg-green-90 bg-pattern bg-cover bg-center px-6 py-12 text-white lg:px-14 lg:py-16"
+      className="relative flex flex-col gap-8 overflow-hidden rounded-md bg-green-90 px-6 py-12 text-white lg:px-14 lg:py-16"
     >
       <Logo onDark />
       <div className="flex flex-col gap-4">

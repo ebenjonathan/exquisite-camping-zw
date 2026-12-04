@@ -60,7 +60,7 @@ const ArticleBody = ({ body }: { body: string }) => {
               <Photo
                 photo={key}
                 sizes="(min-width: 800px) 760px, 100vw"
-                className="max-h-[560px] w-full rounded-3xl object-cover"
+                className="max-h-[560px] w-full rounded-md object-cover"
               />
               {image[1] && (
                 <figcaption className="regular-14 mt-3 text-gray-30">{image[1]}</figcaption>
@@ -110,7 +110,7 @@ const ArticleBody = ({ body }: { body: string }) => {
         }
         if (block.startsWith('> ')) {
           return (
-            <aside key={key} className="regular-18 mt-8 rounded-3xl bg-green-50/10 p-6 text-gray-90 lg:p-8">
+            <aside key={key} className="regular-18 mt-8 rounded-md bg-green-50/10 p-6 text-gray-90 lg:p-8">
               {renderInline(lines.map((l) => l.replace(/^>\s?/, '')).join(' '), key)}
             </aside>
           )

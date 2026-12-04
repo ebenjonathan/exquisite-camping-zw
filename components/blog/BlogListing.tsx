@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import { BlogPost, CategoryKey } from '@/lib/blog'
 import CategoryNav from './CategoryNav'
+import { Breadcrumbs, Crumb } from '@/components/ui/bits'
 import { FeaturedPostCard, PostCard } from './PostCard'
 
 // Shared layout for the blog landing page and category pages.
@@ -11,6 +11,7 @@ const BlogListing = ({
   posts,
   active,
   featureFirst = false,
+  crumbs = [{ name: 'Journal', href: '/blog' }],
 }: {
   eyebrow: string
   title: string
@@ -18,18 +19,19 @@ const BlogListing = ({
   posts: BlogPost[]
   active?: CategoryKey
   featureFirst?: boolean
+  crumbs?: Crumb[]
 }) => {
   const [featured, ...rest] = posts
   const grid = featureFirst ? rest : posts
 
   return (
     <section className="flexCenter flex-col">
-      <div className="padding-container max-container w-full py-10 pb-24 lg:py-20">
-        <Image src="/camp.svg" alt="" width={50} height={50} />
-        <p className="uppercase regular-18 -mt-1 mb-3 text-green-50">{eyebrow}</p>
-        <div className="flex flex-wrap justify-between gap-5 lg:gap-10">
-          <h1 className="bold-40 lg:bold-64 xl:max-w-[620px]">{title}</h1>
-          <p className="regular-16 text-gray-30 xl:max-w-[520px]">{intro}</p>
+      <div className="padding-container max-container w-full pb-24 pt-8 lg:pt-12">
+        <Breadcrumbs items={crumbs} />
+        <p className="t-eyebrow mb-4 mt-10">{eyebrow}</p>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h1 className="t-h1 lg:col-span-7">{title}</h1>
+          <p className="t-lead text-ink-700 lg:col-span-5">{intro}</p>
         </div>
 
         <div className="mt-10">

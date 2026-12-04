@@ -1,117 +1,91 @@
-'use client'
-
-import Image from 'next/image'
+import Link from 'next/link'
 import { PACKAGES, Package, packageEnquiryMessage, whatsappLink } from '@/constants'
-import Button from './Button'
+import { bookingHref } from '@/lib/blog-types'
 import Photo from './Photo'
+import Reveal from './ui/Reveal'
+import { ButtonLink } from './ui/Button'
+import { IconArrowRight, IconCheck, IconWhatsApp } from './ui/Icons'
 
-export const SELECT_PACKAGE_EVENT = 'exquisite:select-package'
-
-const selectPackage = (name: string) => {
-  window.dispatchEvent(new CustomEvent(SELECT_PACKAGE_EVENT, { detail: name }))
-}
-
-const Packages = () => {
+export default function Packages({ ids, compact = false }: { ids?: string[]; compact?: boolean }) {
+  const list = ids ? PACKAGES.filter((p) => ids.includes(p.id)) : PACKAGES
   return (
-    <section id="packages" className="flexCenter flex-col scroll-mt-10">
-      <div className="padding-container max-container w-full pb-24">
-        <Image src="/camp.svg" alt="" width={50} height={50} />
-        <p className="uppercase regular-18 -mt-1 mb-3 text-green-50">
-          Packages & prices
-        </p>
-        <div className="flex flex-wrap justify-between gap-5 lg:gap-10">
-          <h2 className="bold-40 lg:bold-64 xl:max-w-[520px]">Choose Your Experience</h2>
-          <p className="regular-16 text-gray-30 xl:max-w-[520px]">
-            Every package is set up and packed away by our team. Prices are in USD and cover the Exquisite Camping setup only — venue entrance fees and venue activities are paid separately. All bookings are subject to availability and confirmation, and a 50% deposit secures your date. See our <a href="#policies" className="font-semibold text-green-50 underline underline-offset-4">booking information</a> for times and terms.
-          </p>
-        </div>
-
-        <ul className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {PACKAGES.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} />
-          ))}
-        </ul>
-      </div>
-    </section>
+    <ol className="flex flex-col divide-y divide-line border-y border-line">
+      {list.map((pkg, i) => (
+        <Reveal as="li" key={pkg.id} delay={Math.min(i, 3) * 40}>
+          <PackageRow pkg={pkg} index={i} compact={compact} />
+        </Reveal>
+      ))}
+    </ol>
   )
 }
 
-const PackageCard = ({ pkg }: { pkg: Package }) => {
-  const dark = pkg.featured
-
+function PackageRow({ pkg, index, compact }: { pkg: Package; index: number; compact: boolean }) {
   return (
-    <li
-      className={`flex flex-col overflow-hidden rounded-3xl border shadow-md ${
-        dark ? 'border-green-90 bg-green-90 text-white' : 'bg-white'
-      }`}
-    >
-      <Photo
-        photo={pkg.image}
-        alt={pkg.imageAlt}
-        sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
-        className="h-[220px] w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col gap-6 p-8">
-      <div className="flex flex-col gap-2">
-        <div className="flexBetween gap-3">
-          <h3 className="bold-20">{pkg.name}</h3>
-          {dark && (
-            <span className="regular-14 rounded-full bg-green-50 px-3 py-1 text-white">Signature setup</span>
+    <article id={pkg.id} className="grid gap-6 py-10 md:grid-cols-12 md:gap-10 lg:py-14">
+      <div className="md:col-span-4 lg:col-span-3">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-canvas-200">
+          <Photo photo={pkg.image} alt={pkg.imageAlt} sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 100vw" className="h-full w-full object-cover" />
+        </div>
+      </div>
+      <div className="flex flex-col md:col-span-8 lg:col-span-9 lg:flex-row lg:gap-12">
+        <div className="flex-1">
+          <p className="t-eyebrow tabular">{String(index + 1).padStart(2, '0')} · {pkg.audience}</p>
+          <h3 className="t-h2 mt-3">{pkg.name}</h3>
+          <p className="t-body mt-4 max-w-prose text-ink-700">{pkg.description}</p>
+          {pkg.inclusions && !compact && (
+            <div className="mt-6">
+              <p className="text-sm font-semibold text-ink-900">{pkg.inclusionsLabel}</p>
+              <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                {pkg.inclusions.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-[15px] text-ink-700">
+                    <IconCheck size={18} className="mt-0.5 shrink-0 text-bush-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
+          {pkg.note && <p className="t-small mt-5 text-ink-500">{pkg.note}</p>}
         </div>
-        <p className={`regular-14 ${dark ? 'text-gray-20' : 'text-green-50'}`}>{pkg.audience}</p>
-      </div>
-
-      <p className="bold-40">
-        {pkg.price}
-        {pkg.priceNote && (
-          <span className={`regular-16 ml-2 ${dark ? 'text-gray-20' : 'text-gray-30'}`}>{pkg.priceNote}</span>
-        )}
-      </p>
-
-      <p className={`regular-16 ${dark ? 'text-gray-10' : 'text-gray-30'}`}>{pkg.description}</p>
-
-      {pkg.inclusions && (
-        <div>
-          <p className="bold-16">{pkg.inclusionsLabel}</p>
-          <ul className="mt-3 flex flex-col gap-2">
-            {pkg.inclusions.map((item) => (
-              <li key={item} className={`regular-14 flex items-start gap-2 ${dark ? 'text-gray-10' : 'text-gray-50'}`}>
-                <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-green-50" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-6 flex flex-col gap-3 lg:mt-0 lg:w-60 lg:items-stretch">
+          <p className="font-display text-5xl leading-none text-ink-900 tabular">
+            {pkg.price}
+            {pkg.priceNote && <span className="ml-2 font-sans text-base text-ink-500">{pkg.priceNote}</span>}
+          </p>
+          <p className="t-small text-ink-500">Exquisite Camping setup only. Venue fees are separate.</p>
+          <div className="mt-2 flex flex-col gap-2">
+            <ButtonLink href={bookingHref({ package: pkg.id })} variant={pkg.featured ? 'primary' : 'dark'}>
+              Book this package <IconArrowRight size={18} />
+            </ButtonLink>
+            <a href={whatsappLink(packageEnquiryMessage(pkg.name))} target="_blank" rel="noopener noreferrer"
+              className="focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full text-[15px] font-semibold text-ink-900 hover:bg-ink-900/5">
+              <IconWhatsApp size={18} /> Ask on WhatsApp
+            </a>
+          </div>
         </div>
-      )}
-
-      {pkg.note && (
-        <p className={`regular-14 italic ${dark ? 'text-gray-20' : 'text-gray-30'}`}>{pkg.note}</p>
-      )}
-
-      <div className="mt-auto flex flex-col gap-3 pt-2">
-        <Button
-          title="Book This Package"
-          variant={dark ? 'btn_white' : 'btn_dark_green'}
-          href="#booking"
-          full
-          onClick={() => selectPackage(pkg.name)}
-        />
-        <a
-          href={whatsappLink(packageEnquiryMessage(pkg.name))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`regular-14 flexCenter gap-2 py-1 font-semibold transition-all hover:underline ${
-            dark ? 'text-white' : 'text-green-50'
-          }`}
-        >
-          <Image src={dark ? '/whatsapp.svg' : '/whatsapp-green.svg'} alt="" width={18} height={18} />
-          Enquire on WhatsApp
-        </a>
       </div>
-      </div>
-    </li>
+    </article>
   )
 }
 
-export default Packages
+export function PackageTeaser() {
+  const picks = PACKAGES.filter((p) => ['basic-glamping', 'birthday-setup', 'proposal-setup', 'group-setup'].includes(p.id))
+  return (
+    <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {picks.map((p) => (
+        <li key={p.id} className="bg-canvas-50">
+          <Link href={`/packages#${p.id}`} className="focus-ring group flex h-full flex-col p-6 transition-colors hover:bg-white">
+            <span className="t-eyebrow">{p.audience.split('·')[0]}</span>
+            <span className="t-h3 mt-3">{p.name}</span>
+            <span className="mt-auto pt-8 font-display text-4xl text-ink-900 tabular">
+              {p.price}<span className="ml-1.5 font-sans text-sm text-ink-500">{p.priceNote}</span>
+            </span>
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ember-600">
+              See what&apos;s included <IconArrowRight size={16} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}

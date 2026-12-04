@@ -36,7 +36,7 @@ ${WEATHER_POLICY.definitionIntro}
 - Lightning
 - A storm warning issued by the Zimbabwe Meteorological Services Department (Zimbabwe Met Office)
 
-A light shower or passing rain on its own does not automatically qualify. ${WEATHER_POLICY.proceed} Full details are in our [booking information](/#policies).
+A light shower or passing rain on its own does not automatically qualify. ${WEATHER_POLICY.proceed} Full details are in our [booking information](/policies).
 
 ## Lightning safety — the most important part
 

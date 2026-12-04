@@ -9,7 +9,7 @@ export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.exquisitecamping.co.zw').replace(/\/$/, '')
 
-// Prefix a root-relative path ("/photos/x.jpg", "/#booking") with the base path.
+// Prefix a root-relative path ("/photos/x.jpg", "/book") with the base path.
 // next/link adds the base path itself; use this for plain <a>, <img> and CSS urls.
 export const asset = (path: string) => (path.startsWith('/') && !path.startsWith('//') ? `${BASE_PATH}${path}` : path)
 

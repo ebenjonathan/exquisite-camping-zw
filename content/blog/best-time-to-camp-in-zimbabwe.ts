@@ -79,7 +79,7 @@ It depends on what you want:
 - **Check the forecast** a few days before, and again on the day.
 - **Pack layers** — the temperature swing from afternoon to night is noticeable all year.
 - **Book early for popular dates** — public holidays, weekends and occasions such as Valentine's Day.
-- **Know the weather policy** — if severe weather is forecast within 24 hours of your booking, you can reschedule free of charge. See our [booking information](/#policies).
+- **Know the weather policy** — if severe weather is forecast within 24 hours of your booking, you can reschedule free of charge. See our [booking information](/policies).
 - **Think about day versus night** — the right choice can change with the season. See our [day vs night guide](/blog/day-vs-night-booking).
 `,
   cta: {

@@ -4,7 +4,7 @@ import { BLOG_DESCRIPTION, BLOG_TITLE, getAllPosts } from '@/lib/blog'
 import { absoluteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: `${BLOG_TITLE} | Exquisite Camping ZW`,
+  title: { absolute: `${BLOG_TITLE} | Exquisite Camping ZW` },
   description: BLOG_DESCRIPTION,
   alternates: { canonical: absoluteUrl('/blog') },
   openGraph: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <BlogListing
-      eyebrow="Blog & guides"
+      eyebrow="Journal"
       title={BLOG_TITLE}
       intro="Practical guides, venue spotlights and ideas for proposals, dates and celebrations — everything you need to plan a comfortable, memorable outdoor experience in and around Harare."
       posts={getAllPosts()}

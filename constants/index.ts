@@ -16,10 +16,7 @@ export const BUSINESS = {
   whatsappNumber: '263779629600', // international format for wa.me links
   instagram: 'https://www.instagram.com/exquisite_camping/',
   facebook: 'https://www.facebook.com/p/Exquisite-Camping-ZW-61579000323473/',
-  // CONFIRM: two different email addresses have been supplied
-  // (kept out of the public repo until the business confirms which one to publish).
-  // Set this to the monitored address once confirmed and it will appear in the footer.
-  email: '',
+  email: 'info@exquisitecamping.co.zw', // confirmed by the business, December 2026
 };
 
 // IMAGES — supplied Exquisite Camping photography (see lib/photos.ts)
@@ -55,14 +52,22 @@ export const GENERAL_ENQUIRY_MESSAGE =
   'Hello Exquisite Camping,\n\nI would like to enquire about a booking. Please share your availability and the next steps. Thank you.';
 
 // NAVIGATION
+// Primary links appear in the header; secondary links sit under "More" on
+// desktop and are listed in full in the mobile menu and footer.
 export const NAV_LINKS = [
-  { href: '/#home', key: 'home', label: 'Home' },
-  { href: '/#experiences', key: 'experiences', label: 'Experiences' },
-  { href: '/#packages', key: 'packages', label: 'Packages' },
-  { href: '/#locations', key: 'locations', label: 'Locations' },
-  { href: '/#pricing', key: 'pricing', label: 'Pricing' },
-  { href: '/#faq', key: 'faq', label: 'FAQ' },
-  { href: '/blog', key: 'blog', label: 'Blog' },
+  { href: '/experiences', key: 'experiences', label: 'Experiences' },
+  { href: '/packages', key: 'packages', label: 'Packages & Pricing' },
+  { href: '/build-your-experience', key: 'builder', label: 'Build Your Own' },
+  { href: '/locations', key: 'locations', label: 'Locations' },
+  { href: '/gallery', key: 'gallery', label: 'Gallery' },
+  { href: '/blog', key: 'journal', label: 'Journal' },
+];
+
+export const NAV_SECONDARY = [
+  { href: '/about', key: 'about', label: 'About Us' },
+  { href: '/faqs', key: 'faqs', label: 'FAQs' },
+  { href: '/policies', key: 'policies', label: 'Policies' },
+  { href: '/contact', key: 'contact', label: 'Contact' },
 ];
 
 // CAMP (EXPERIENCES) SECTION
@@ -470,22 +475,22 @@ export const FOOTER_LINKS = [
   {
     title: 'Experiences',
     links: [
-      { label: 'Luxury Glamping', href: '/#packages' },
-      { label: 'Picnics', href: '/#packages' },
-      { label: 'Birthdays & Anniversaries', href: '/#packages' },
-      { label: 'Proposals', href: '/#packages' },
-      { label: 'Corporate Retreats', href: '/#packages' },
+      { label: 'All experiences', href: '/experiences' },
+      { label: 'Packages & pricing', href: '/packages' },
+      { label: 'Build your own setup', href: '/build-your-experience' },
+      { label: 'Gallery', href: '/gallery' },
+      { label: 'Locations', href: '/locations' },
     ],
   },
   {
-    title: 'Plan Your Visit',
+    title: 'Plan your visit',
     links: [
-      { label: 'Locations', href: '/#locations' },
-      { label: 'Pricing & Extras', href: '/#pricing' },
-      { label: 'Book Your Experience', href: '/#booking' },
-      { label: 'Booking Policies', href: '/#policies' },
-      { label: 'FAQ', href: '/#faq' },
-      { label: 'Camping Guide & Blog', href: '/blog' },
+      { label: 'Book now', href: '/book' },
+      { label: 'Booking policies', href: '/policies' },
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Journal', href: '/blog' },
+      { label: 'About us', href: '/about' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
 ];
