@@ -47,6 +47,7 @@ const businessLd = {
   description,
   url: SITE_URL,
   telephone: `+${BUSINESS.whatsappNumber}`,
+  email: BUSINESS.email,
   image: absoluteUrl('/photos/ec-spring-1600.jpg'),
   logo: absoluteUrl(LOGOS.badge.src),
   priceRange: '$30–$120',

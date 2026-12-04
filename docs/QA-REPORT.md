@@ -92,7 +92,9 @@ Large tent with the cooking safety zone: [angled](qa/builder-large-tent-safety-z
 
 **Request only ("Ask us")**, unchanged: Bluetooth speaker, custom birthday cake, and all optional experiences.
 
-**Still open**: which email address to publish (none is shown yet), and the exact wording of the Instagram review if it is to be quoted (it is currently summarised and linked). Individual marquee letters remain subject to availability. Mustard, navy and teal accent colours (blankets, rugs) are still tagged "Stock to confirm".
+**Email**: info@exquisitecamping.co.zw is published on the Contact page, in the footer contact list and in the LocalBusiness structured data.
+
+**Still open**: the exact wording of the Instagram review if it is to be quoted (it is currently summarised and linked). Individual marquee letters remain subject to availability. Mustard, navy and teal accent colours (blankets, rugs) are still tagged "Stock to confirm".
 
 ## 6. Not verified
 

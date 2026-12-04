@@ -16,10 +16,7 @@ export const BUSINESS = {
   whatsappNumber: '263779629600', // international format for wa.me links
   instagram: 'https://www.instagram.com/exquisite_camping/',
   facebook: 'https://www.facebook.com/p/Exquisite-Camping-ZW-61579000323473/',
-  // CONFIRM: two different email addresses have been supplied
-  // (kept out of the public repo until the business confirms which one to publish).
-  // Set this to the monitored address once confirmed and it will appear in the footer.
-  email: '',
+  email: 'info@exquisitecamping.co.zw', // confirmed by the business, December 2026
 };
 
 // IMAGES — supplied Exquisite Camping photography (see lib/photos.ts)
